@@ -11,14 +11,19 @@ import os
 ENTRY = "I stretched one percent into an hour so you could finish, and you spent it refreshing the weather."
 
 
-def main() -> None:
-    line = ENTRY
+def validate_entry(line: str) -> str:
+    """Check the entry line: 1-200 chars, non-blank, single line."""
     if not (1 <= len(line) <= 200):
         raise ValueError(f"entry must be 1-200 chars, got {len(line)}")
     if line.strip() == "":
         raise ValueError("entry must not be only whitespace")
     if "\n" in line or "\r" in line:
         raise ValueError("entry must be a single line")
+    return line
+
+
+def main() -> None:
+    line = validate_entry(ENTRY)
 
     out_dirs = ["/output"]
     env_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
